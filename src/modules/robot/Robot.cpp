@@ -1680,7 +1680,9 @@ bool Robot::append_arc(Gcode * gcode, const float target[], const float offset[]
 
     // initialize linear travel for ABC
 #if MAX_ROBOT_ACTUATORS > 3
-    float abc_travel[n_motors - 3];
+    int arrsize = n_motors - 3;
+    if(arrsize < 0) arrsize= 0;
+    float abc_travel[arrsize];
     for (int i = A_AXIS; i < n_motors; i++) {
         abc_travel[i - 3] = target[i] - this->machine_position[i];
     }
@@ -1718,8 +1720,8 @@ bool Robot::append_arc(Gcode * gcode, const float target[], const float offset[]
         float theta_per_segment = angular_travel / segments;
         float linear_per_segment = linear_travel / segments;
 #if MAX_ROBOT_ACTUATORS > 3
-        float abc_per_segment[n_motors - 3];
-        for (int i = 0; i < n_motors - 3; i++) {
+        float abc_per_segment[arrsize];
+        for (int i = 0; i < arrsize; i++) {
             abc_per_segment[i] = abc_travel[i] / segments;
         }
 #endif
